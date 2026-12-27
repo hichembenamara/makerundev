@@ -45,7 +45,7 @@ def create_app(
     health_sync.interrupt(store)
     store.catch_up()
 
-    app = FastAPI(title="makerundev", version="pre-1.0")
+    app = FastAPI(title="makerundev", version="pre-1.0", docs_url=None, redoc_url=None)
     pages = APIRouter(include_in_schema=False)
     app.add_middleware(CrossSiteGuard)
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")

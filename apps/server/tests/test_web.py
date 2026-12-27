@@ -23,6 +23,18 @@ def test_the_built_app_answers_every_path_the_server_does_not_own(built):
     assert built.get("/api/nope").json() == {"detail": "not found"}
 
 
+@pytest.mark.parametrize("path", ["/docs", "/redoc", "/docs/oauth2-redirect"])
+def test_the_api_docs_paths_return_404(built, path):
+    assert built.get(path, follow_redirects=False).status_code == 404
+
+
+def test_the_server_serves_the_openapi_schema(built):
+    response = built.get("/openapi.json", follow_redirects=False)
+
+    assert response.status_code == 200
+    assert "get" in response.json()["paths"]["/api/activities"]
+
+
 def test_without_a_build_the_app_says_how_to_build_it(tmp_path):
     client = TestClient(create_app(data_dir=tmp_path, web_dir=tmp_path / "web"))
 

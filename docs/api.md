@@ -76,4 +76,6 @@ The app has no login. Every request other than `GET`, `HEAD` and `OPTIONS` that 
 
 ## The schema
 
+Use `GET /openapi.json` on your server to read the OpenAPI schema. FastAPI's `/docs` and `/redoc` pages are disabled because they load assets from other hosts. Both paths and `/docs/oauth2-redirect` return 404 even when the web app is built.
+
 `apps/server/openapi.json` is the committed schema. After changing a route or a model, run `make openapi` and commit the file with the change; `apps/server/tests/test_api.py` fails while it is stale.

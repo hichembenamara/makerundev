@@ -24,7 +24,7 @@ def serve(app: FastAPI, web_dir: Path) -> None:
         if path.endswith("/"):
             query = f"?{request.url.query}" if request.url.query else ""
             return RedirectResponse(f"/{path.rstrip('/')}{query}", status_code=307)
-        if path == "api" or path.startswith("api/"):
+        if path in {"api", "docs", "redoc", "docs/oauth2-redirect"} or path.startswith("api/"):
             raise HTTPException(status_code=404, detail="not found")
         index = web_dir / "index.html"
         if not index.is_file():
